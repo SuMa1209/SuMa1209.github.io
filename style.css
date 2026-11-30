@@ -1,0 +1,594 @@
+/* 
+   1. 色の設定
+   2. 全体
+   3. ヘッダー
+   4. ヒーロー
+   5. Works
+   6. About
+   7. Skills
+   8. Contact
+   9. Profileとフッター
+   10. スクロールで表示
+   11. スマホ用の設定 */
+
+/* 1. 色の設定 */
+:root {
+  box-sizing: border-box;
+
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  --bg: #f4f1e8;
+  /* 背景色 */
+  --surface: #ffffff;
+  /* カードの色 */
+  --text: #23261f;
+  /* 文字色 */
+  --muted: #6b6f60;
+  /* 制作物の中 */
+  --accent: #4f7a2a;
+  /* アクセント色 */
+  --line: #080807;
+  /* 線の色 */
+  --hero: #1d2a14;
+  /* ヒーロー・ヘッダー */
+  --hero-text: #f4f3e8;
+  /* ヒーローの文字色 */
+}
+
+/* 2. 全体 */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  line-height: 1.8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 各セクションの共通設定 */
+section {
+  padding: 96px 24px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* 見出し */
+h2 {
+  font-size: clamp(28px, 5vw, 40px);
+  margin: 0 0 8px;
+  letter-spacing: .08em;
+}
+
+/* 見出しの上 */
+h2 small {
+  display: block;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: .2em;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* 見出しの下の説明文 */
+.section-lead {
+  color: var(--muted);
+  margin: 0 0 40px;
+}
+
+
+/* 3. ヘッダー　*/
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 24px 12px;
+  background: color-mix(in srgb, var(--hero) 88%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--hero-text);
+}
+
+.logo {
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+/* メニューのリンクを横に並べる */
+nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  font-size: 14px;
+}
+
+/* カーソルを乗せたら色が変わる */
+nav a:hover {
+  color: var(--accent);
+}
+
+/* お問い合わせボタン */
+nav a.nav-btn {
+  background: #9ccc5a;
+  /* 背景 */
+  color: #10150b;
+  /* 文字色 */
+  padding: 6px 18px;
+  /* ボタンの内側の余白 */
+  border-radius: 999px;
+  /* カプセルの形 */
+  font-weight: 700;
+  /* 太字 */
+}
+
+/* カーソルを乗せると薄くなる */
+nav a.nav-btn:hover {
+  color: #10150b;
+  opacity: .85;
+}
+
+/* スマホ用メニューボタン */
+#menu-button {
+  display: none;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+
+/* ヒーローセクション */
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: radial-gradient(circle at 20% 20%, #3a5a22 0, var(--hero) 60%);
+  color: var(--hero-text);
+  display: flex;
+  flex-direction: column;
+  /* 中身を縦に並べる */
+  justify-content: center;
+  /* 縦の真ん中 */
+  align-items: center;
+  /* 横の真ん中 */
+  text-align: center;
+  padding: 96px 24px 64px;
+  position: relative;
+  /* 下の「SCROLL」の位置の基準にする */
+}
+
+.hero h1 {
+  font-size: clamp(40px, 9vw, 88px);
+  margin: 0;
+  letter-spacing: .1em;
+  line-height: 1.1;
+}
+
+.hero p {
+  max-width: 520px;
+  opacity: .85;
+}
+
+/* 下の「SCROLL」の文字（ヒーローの下から28pxの位置に置く） */
+.hero-scroll {
+  position: absolute;
+  bottom: 28px;
+  font-size: 12px;
+  letter-spacing: .3em;
+  opacity: .7;
+}
+
+/* 「SCROLL」の下の、縦に動く線。::after は「後ろに飾りを1つ足す」仕組み */
+.hero-scroll::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 36px;
+  background: currentColor;
+  /* 線の色を文字と同じにする */
+  margin: 8px auto 0;
+  animation: drop 1.6s infinite;
+  /* drop という動きを、1.6秒かけて、ずっと繰り返す */
+}
+
+/* 線がのびて消えるアニメーションの中身
+   上から下へのびる → 下に向かって縮んで消える、を繰り返す */
+@keyframes drop {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  /* 最初：長さ0（上が基準） */
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+
+  /* 途中：上から下にのびて、全部の長さ */
+  51% {
+    transform-origin: bottom;
+  }
+
+  /* 基準を下に切り替える */
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+
+  /* 最後：下に向かって縮んで消える */
+}
+
+
+/* ==================================================
+   5. Works（横に流れるカード）
+   ================================================== */
+.works-carousel {
+  position: relative;
+}
+
+/* カードを横に並べる入れ物。
+   overflow-x: auto で横スクロールできる。
+   ※自動で動かすため、scroll-snap（ぴたっと止まる設定）は使っていない */
+.works-track {
+  display: flex;
+  gap: 16px;
+  /* カードどうしのすき間 */
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+  /* 下のスクロールバーを隠す（Firefox用） */
+}
+
+/* 下のスクロールバーを隠す（Chrome・Safari用）。スクロール自体はできる */
+.works-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* カード1枚。マウスを乗せると少し浮く */
+.card {
+  flex: 0 0 min(320px, 80%);
+  /* 幅は 320px まで（狭い画面では 80%） */
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  /* 角の丸みからはみ出た部分を隠す */
+  transition: transform .2s;
+  /* 動きを 0.2秒かけてなめらかにする */
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* カードの画像の場所（今は緑のグラデーション） */
+.card-image {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, var(--accent), var(--hero));
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.card-body {
+  padding: 14px 16px;
+}
+
+/* 「Web」「Video」などの小さなラベル */
+.card-tag {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.card h3 {
+  margin: 2px 0 4px;
+  font-size: 16px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 左右の矢印ボタン */
+.carousel-arrows {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  /* 右寄せ */
+  margin-bottom: 8px;
+}
+
+.carousel-arrows button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  /* 丸くする */
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.carousel-arrows button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+/* 6. About */
+
+/* 左に写真(260px)、右に文章の2列レイアウト
+   margin-top は、見出しとの間をあける余白 */
+.about-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 69px;
+}
+
+/* border-radius: 50% で丸くする */
+.about-photo {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--hero));
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: .2em;
+}
+
+/* メッセージの枠。左側に太い線を付ける */
+.about-message {
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  padding: 20px 24px;
+  border-radius: 0 12px 12px 0;
+}
+
+/* メッセージの1行目（キャッチコピー）を大きく表示する */
+.about-message strong {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+/* SNSリンクのボタン */
+.sns-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  /* 入りきらないときは、次の行に折り返す */
+}
+
+.sns-links a {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 13px;
+}
+
+.sns-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+/* 7. Skills */
+
+/* 画面幅に合わせて、自動で列の数が変わる（1列の最小幅は 240px） */
+.skill-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.skill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.skill h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  color: var(--accent);
+}
+
+/* 箇条書き。list-style: none で、もとの「・」を消す */
+.skill ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skill li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* 各項目の左に、緑のチェックマーク（✓）を付ける */
+.skill li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+
+/* 8. Contact */
+.contact-box {
+  background: var(--hero);
+  color: var(--hero-text);
+  border-radius: 20px;
+  padding: 48px 28px;
+  text-align: center;
+}
+
+/* 「メールを送る」ボタン */
+.contact-button {
+  display: inline-block;
+  margin-top: 12px;
+  background: var(--accent);
+  color: #10150b;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.contact-button:hover {
+  opacity: .85;
+}
+
+
+/* 9. Profile */
+
+/* プロフィールのセクションだけ、上の余白をなくす（直前の Contact との間をつめるため）
+   ※ 2. の section の設定より後に書いているので、こちらが優先される */
+.section-profile {
+  padding-top: 0;
+}
+
+/* プロフィール表。左に項目名(140px)、右に内容 */
+.profile-list {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.profile-list dt,
+.profile-list dd {
+  margin: 0;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-list dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 32px 24px calc(32px + env(safe-area-inset-bottom, 0px));
+  color: var(--muted);
+  font-size: 13px;
+}
+
+
+/* 10. スクロールで表示 */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: .7s;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* 11. スマホ用の設定(720px以下) */
+@media (max-width: 720px) {
+
+  /* --- スマホ用メニュー --- */
+
+  /* ☰ ボタンを表示する */
+  #menu-button {
+    display: block;
+  }
+
+  /* 開く前のメニュー（ヘッダーの真下に、縦に並ぶ） */
+  nav {
+    display: none;
+    /* 最初はメニューを隠す */
+    position: absolute;
+    /* ヘッダーを基準に位置を決める */
+    top: 100%;
+    /* ヘッダーの真下 */
+    left: 0;
+    right: 0;
+    /* 横いっぱいに広げる */
+    flex-direction: column;
+    /* リンクを縦に並べる */
+    align-items: flex-start;
+    /* 左寄せにする */
+    gap: 0;
+    background: var(--hero);
+    padding: 8px 24px 20px;
+  }
+
+  nav a {
+    width: 100%;
+    padding: 14px 0;
+    /* 指で押しやすいように、リンクを大きくする */
+    font-size: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, .15);
+  }
+
+  /* 「お問い合わせ」ボタンを、メニューの下に横いっぱいで表示する */
+  nav a.nav-btn {
+    width: 100%;
+    text-align: center;
+    margin-top: 16px;
+    padding: 14px 0;
+    border-bottom: none;
+  }
+
+  /* ☰ を押すとヘッダーに .is-open が付く。そのときだけメニューを表示する */
+  header.is-open nav {
+    display: flex;
+  }
+
+  /* そのほかのスマホ用の調整 */
+
+  /* 自己紹介を縦1列にする */
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  .profile-list {
+    grid-template-columns: 100px 1fr;
+  }
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- ノッチ対策 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>自己紹介ポートフォリオ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="#top">My Portfolio</a>
+    <nav id="site-menu">
+      <a href="#works">Works</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a class="nav-btn" href="#contact">お問い合わせ</a>
+    </nav>
+    <!-- スマホハンバーガーメニュー -->
+    <button id="menu-button" type="button" aria-label="メニューを開く">☰</button>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <div class="hero" id="top">
+    <h1>SUGAWARA<br>MASATO</h1>
+    <p>
+      描いた理想を形にしていきたい
+    </p>
+    <div class="hero-scroll">SCROLL</div>
+  </div>
+
+
+  <!-- 制作物 -->
+  <section id="works" class="fade-in">
+    <h2><small>WORKS</small>制作物</h2>
+    <p class="section-lead">私が今まで作ったものを紹介します。</p>
+
+    <div class="works-carousel">
+      <div class="carousel-arrows">
+        <button type="button" data-direction="-1" aria-label="前へ">＜</button>
+        <button type="button" data-direction="1" aria-label="次へ">＞</button>
+      </div>
+
+      <div class="works-track" id="works-track">
+
+        <!--href="#" #=URL
+          WORK 01 画像置き換え -->
+        <a class="card" href="#">
+          <div class="card-image">WORK 01</div>
+          <div class="card-body">
+            <span class="card-tag">Web</span>
+            <h3>作品タイトル 1</h3>
+            <p>どんな作品かを一行で。</p>
+          </div>
+        </a>
+
+        <a class="card" href="#">
+          <div class="card-image">WORK 02</div>
+          <div class="card-body">
+            <span class="card-tag">Web</span>
+            <h3>作品タイトル 2</h3>
+            <p>どんな作品かを一行で。</p>
+          </div>
+        </a>
+
+        <a class="card" href="#">
+          <div class="card-image">WORK 03</div>
+          <div class="card-body">
+            <span class="card-tag">Web</span>
+            <h3>作品タイトル 3</h3>
+            <p>どんな作品かを一行で。</p>
+          </div>
+        </a>
+
+        <a class="card" href="#">
+          <div class="card-image">WORK 04</div>
+          <div class="card-body">
+            <span class="card-tag">Web</span>
+            <h3>作品タイトル 4</h3>
+            <p>どんな作品かを一行で。</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 自己紹介 -->
+  <section id="about" class="fade-in">
+    <h2><small>ABOUT</small>自己紹介</h2>
+
+    <div class="about-layout">
+      <!--  <img src="写真のファイル名" alt="自分の写真"> に変換 -->
+      <div class="about-photo">PHOTO</div>
+
+      <div>
+        <div class="about-message">
+          <strong>「描いた理想を形にしていきたい」</strong>
+          訓練校でプログラミング言語・デザイン・サーバー構築を学びました。
+          これからは経験を積んで自己研鑽を怠らずにモノづくりに励みたいです。
+        </div>
+
+        <!-- href="#"をURLに変える -->
+        <div class="sns-links">
+          <a href="#">YouTube</a>
+          <a href="#">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- スキル -->
+  <section id="skills" class="fade-in">
+    <h2><small>SKILLS</small>できること</h2>
+    <p class="section-lead">私ができることを、ジャンルごとにまとめました。</p>
+
+    <div class="skill-list">
+
+      <div class="skill">
+        <h3>Web制作</h3>
+        <ul>
+          <li>HTML CSS JavaScriptを使用したWebサイト作成</li>
+          <li>スマホ対応のレイアウト</li>
+        </ul>
+      </div>
+
+      <div class="skill">
+        <h3>動画</h3>
+        <ul>
+          <li>DaVinci Resolveを使用した動画編集</li>
+          <li>台本作成</li>
+          <li>サムネイル作成</li>
+        </ul>
+      </div>
+
+      <div class="skill">
+        <h3>デザイン</h3>
+        <ul>
+          <li>Canva Figmaを使用</li>
+          <li>UI/UXデザイン</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- 連絡先 -->
+  <section id="contact" class="fade-in">
+    <div class="contact-box">
+      <h2><small>CONTACT</small>お仕事・ご相談はこちら</h2>
+      <p>制作のご依頼、コラボレーション、ご質問などお気軽にどうぞ。</p>
+
+      <!-- mailto: の後ろを自分のメールアドレスに変える -->
+      <a class="contact-button" href="mailto:you@example.com">メールを送る →</a>
+    </div>
+  </section>
+
+
+  <!-- プロフィール -->
+  <section class="fade-in section-profile">
+    <h2><small>PROFILE</small>プロフィール</h2>
+
+    <!-- 【書き換え】プロフィールの内容。項目を増やすときは dt と dd をセットでコピーする -->
+    <dl class="profile-list">
+      <dt>名前</dt>
+      <dd>SUGAWARA MASATO</dd>
+
+      <dt>活動拠点</dt>
+      <dd>東京</dd>
+
+      <dt>活動開始</dt>
+      <dd>2026年</dd>
+
+      <dt>活動内容</dt>
+      <dd>Web制作 動画制作 </dd>
+    </dl>
+  </section>
+
+
+  <!-- 著作権表示 -->
+  <footer>© 2026 SUGAWARA MASATO</footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
